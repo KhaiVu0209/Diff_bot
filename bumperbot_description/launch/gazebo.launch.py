@@ -15,6 +15,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 def generate_launch_description():
     bumperbot_description = get_package_share_directory("bumperbot_description")
 
+    # Declare launch arguments for the robot model and world name
     model_arg = DeclareLaunchArgument(
         name="model", default_value=os.path.join(
                 bumperbot_description, "urdf", "bumperbot.urdf.xacro"
@@ -22,8 +23,10 @@ def generate_launch_description():
         description="Absolute path to robot urdf file"
     )
 
+    # Declare launch argument for the world name
     world_name_arg = DeclareLaunchArgument(name="world_name", default_value="empty")
 
+    # Set the world path based on the world name argument
     world_path = PathJoinSubstitution([
             bumperbot_description,
             "worlds",
@@ -39,9 +42,11 @@ def generate_launch_description():
         model_path
         )
 
+    # Determine if we are using Ignition or Gazebo Classic based on the ROS distribution
     ros_distro = os.environ["ROS_DISTRO"]
     is_ignition = "True" if ros_distro == "humble" else "False"
 
+    # robot_description parameter for robot_state_publisher node
     robot_description = ParameterValue(Command([
             "xacro ",
             LaunchConfiguration("model"),
@@ -51,13 +56,15 @@ def generate_launch_description():
         value_type=str
     )
 
+    # Launch the robot_state_publisher node to publish the robot's state to TF
     robot_state_publisher_node = Node(
         package="robot_state_publisher",
         executable="robot_state_publisher",
         parameters=[{"robot_description": robot_description,
                      "use_sim_time": True}]
     )
-
+    
+    # Launch Gazebo with the specified world
     gazebo = IncludeLaunchDescription(
                 PythonLaunchDescriptionSource([os.path.join(
                     get_package_share_directory("ros_gz_sim"), "launch"), "/gz_sim.launch.py"]),
@@ -65,7 +72,8 @@ def generate_launch_description():
                     "gz_args": PythonExpression(["'", world_path, " -v 4 -r'"])
                 }.items()
              )
-
+    
+    # Spawn the robot in Gazebo
     gz_spawn_entity = Node(
         package="ros_gz_sim",
         executable="create",
@@ -74,6 +82,7 @@ def generate_launch_description():
                    "-name", "bumperbot"],
     )
 
+    # Bridge between Gazebo and ROS2 
     gz_ros2_bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",

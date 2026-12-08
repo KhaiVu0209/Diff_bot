@@ -173,7 +173,7 @@
     <axis xyz="0 0 0" />
   </joint>
 
-  <!-- Cam bien IMU -->
+  <!-- IMU -->
   <link name="imu_link">
     <inertial>
       <origin xyz="-0.00552433659106688 0.000168210391520346 0.000514000497342681" rpy="0 0 0" />
