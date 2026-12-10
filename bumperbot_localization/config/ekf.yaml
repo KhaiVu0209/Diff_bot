@@ -40,7 +40,6 @@ ekf_filter_node:
 
       
 
-      # IMU Configuration
       imu0: imu_ekf
       # Each sensor reading updates some or all of the filter's state. These options give you greater control over which
       # values from each measurement are fed to the filter. For example, if you have an odometry message as input, but only
@@ -49,11 +48,12 @@ ekf_filter_node:
       # do not provide some of the state variables estimated by the filter. For example, a TwistWithCovarianceStamped message
       # has no pose information, so the first six values would be meaningless in that case. Each vector defaults to all false
       # if unspecified, effectively making this parameter required for each sensor.
-      imu0_config: [false, false, false,
-                    false, false, true,
-                    false, false, false,
-                    false, false, true,
-                    true,  false, false]
+
+      imu0_config: [false, false, false, # x, y, z ( toa do 3 chieu)
+                    false, false, true,  # roll, pitch, yaw (goc xoay quanh truc)
+                    false, false, false, # vx, vy, vz (van toc tuyen tinh)
+                    false, false, true,  # vroll, vpitch, vyaw (van toc goc)
+                    true,  false, false] # ax, ay, az (gia toc) 
 
       imu0_differential: true
       imu0_pose_use_child_frame: false
@@ -72,8 +72,9 @@ ekf_filter_node:
       # do not provide some of the state variables estimated by the filter. For example, a TwistWithCovarianceStamped message
       # has no pose information, so the first six values would be meaningless in that case. Each vector defaults to all false
       # if unspecified, effectively making this parameter required for each sensor.
-      odom0_config: [false, false, false,
-                     false, false, false,
+      
+      odom0_config: [false, false, false, # x, y, z ( toa do 3 chieu)
+                     false, false, false, 
                      true,  true,  false,
                      false, false, false,
                      false, false, false]

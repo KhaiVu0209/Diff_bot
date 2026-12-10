@@ -4,8 +4,11 @@ import time
 from rclpy.node import Node
 from sensor_msgs.msg import Imu
 
+# Nhận dữ liệu IMU, sửa frame_id, rồi publish lại sang topic "imu_ekf"
+
 imu_pub = None
 
+# khi có message từ IMU gán frame_id = "base_footprint_ekf" rồi publish sang imu_ekf
 def imuCallback(imu):
     global imu_pub
     imu.header.frame_id = "base_footprint_ekf"
