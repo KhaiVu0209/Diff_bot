@@ -20,7 +20,7 @@ def generate_launch_description():
     static_transform_publisher = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
-        arguments=["--x", "0", "--y", "0","--z", "0.103",   # z = 0.103 là khoảng cách từ base_footprint_ekf đến imu_link_ekf
+        arguments=["--x", "0", "--y", "0","--z", "0.103",   # z = 0.103m là khoảng cách từ base_footprint_ekf đến imu_link_ekf
                    "--qx", "1", "--qy", "0", "--qz", "0", "--qw", "0", # quaternion (1, 0, 0, 0) là phép xoay 180° quanh trục x IMU được gắn úp ngược so với robot
                    "--frame-id", "base_footprint_ekf", # Cha của khung imu_link_ekf là base_footprint_ekf
                    "--child-frame-id", "imu_link_ekf"], # Con của khung imu_link_ekf là base_footprint_ekf
@@ -41,7 +41,7 @@ def generate_launch_description():
         executable="imu_republisher.py", # nhận imu/out, đổi frame_id, publish ra imu_ekf
         condition=IfCondition(use_python),
     )
-    
+
     imu_republisher_cpp = Node(
         package="bumperbot_localization",
         executable="imu_republisher",

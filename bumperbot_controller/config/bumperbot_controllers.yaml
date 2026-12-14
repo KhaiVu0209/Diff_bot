@@ -20,8 +20,10 @@ bumperbot_controller:
     right_wheel_names : ['wheel_right_joint']
 
     publish_rate: 50.0               # default: 50
+    # Covariance Vi tri va goc quay x,y,z,roll,pitch,yaw (rieng yaw cao do odom khi quay sai so manh )
     pose_covariance_diagonal : [0.001, 0.001, 1.0e-3, 1.0e-3, 1.0e-3, 0.01]
-    twist_covariance_diagonal: [0.001, 0.001, 1.0e-3, 1.0e-3, 1.0e-3, 0.01]
+    # Covariance van toc dai va van toc goc vx,vy,vz,vroll,vpitch,vyaw (rieng vyaw cao do odom khi quay sai so manh )
+    twist_covariance_diagonal: [0.001, 0.001, 1.0e-3, 1.0e-3, 1.0e-3, 0.01] 
 
     wheel_separation : 0.197
     wheel_radius : 0.033
@@ -50,21 +52,21 @@ bumperbot_controller:
     linear:
       x:
         has_velocity_limits    : true
-        max_velocity           : 1.0  # m/s
-        min_velocity           : -0.5 # m/s
+        max_velocity           : 0.10  # m/s
+        min_velocity           : -0.10 # m/s
         has_acceleration_limits: true
-        max_acceleration       : 0.8  # m/s^2
-        min_acceleration       : -0.4 # m/s^2
+        max_acceleration       : 0.15  # m/s^2
+        min_acceleration       : -0.20 # m/s^2
         has_jerk_limits        : false
         max_jerk               : 5.0  # m/s^3
     angular:
       z:
         has_velocity_limits    : true
-        max_velocity           : 1.7  # rad/s
-        min_velocity           : -1.7  # rad/s
+        max_velocity           : 0.58 # rad/s
+        min_velocity           : -0.58  # rad/s
         has_acceleration_limits: true
-        max_acceleration       : 1.5  # rad/s^2
-        min_acceleration       : -1.5   # rad/s^2
+        max_acceleration       : 0.40  # rad/s^2
+        min_acceleration       : -0.40   # rad/s^2
         has_jerk_limits        : false
         max_jerk               : 2.5  # rad/s^3
 

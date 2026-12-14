@@ -1,0 +1,5 @@
+ekf_filter_node:
+  ros_parameters:
+    frequency: 30.0
+    two_d_mode: true
+    
