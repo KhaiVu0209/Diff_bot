@@ -23,20 +23,14 @@ def generate_launch_description():
         ),
     )
 
-    # laser_driver = IncludeLaunchDescription(
-    #     os.path.join(
-    #         get_package_share_directory("ydlidar_ros2_driver"),
-    #         "launch",
-    #         "ydlidar_launch.py"
-    #     ),
-    #     launch_arguments={
-    #         "params_file": os.path.join(
-    #             get_package_share_directory("bumperbot_bringup"),
-    #             "config",
-    #             "ydlidar_x3.yaml"
-    #         )
-    #     }.items(),
-    # )
+    laser_driver = IncludeLaunchDescription(
+        os.path.join(
+            get_package_share_directory("ydlidar_ros2_driver"),
+            "launch",
+            "ydlidar_launch.py"
+        ),
+        
+    )
 
     
     controller = IncludeLaunchDescription(
